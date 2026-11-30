@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>نجمات الانضباط 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {box-sizing:border-box}
+
+body {
+    margin:0;
+    font-family:'Tajawal',sans-serif;
+    background:linear-gradient(135deg,#fce8f5,#eee4ff,#fff5df);
+    min-height:100vh;
+    color:#70466f;
+    overflow-x:hidden;
+}
+
+.decoration {
+    position:fixed;
+    font-size:25px;
+    opacity:.55;
+    animation:float 5s infinite ease-in-out;
+    pointer-events:none;
+    z-index:0;
+}
+
+.d1{top:10%;right:5%}
+.d2{top:25%;left:6%;animation-delay:1s}
+.d3{bottom:15%;right:8%;animation-delay:2s}
+.d4{bottom:20%;left:8%;animation-delay:3s}
+
+@keyframes float {
+    50%{transform:translateY(-18px) rotate(15deg)}
+}
+
+.container {
+    position:relative;
+    z-index:1;
+    max-width:650px;
+    margin:auto;
+    padding:35px 18px 60px;
+    text-align:center;
+}
+
+.badge {
+    display:inline-block;
+    background:white;
+    color:#d66a9e;
+    padding:9px 22px;
+    border-radius:30px;
+    box-shadow:0 4px 15px #e7b5d555;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+h1 {
+    color:#a34c88;
+    font-size:36px;
+    margin:8px 0;
+    font-weight:800;
+}
+
+.subtitle {
+    color:#86658f;
+    font-size:18px;
+    line-height:1.9;
+    margin-bottom:28px;
+}
+
+.card {
+    background:rgba(255,255,255,.9);
+    border-radius:28px;
+    padding:28px 22px;
+    box-shadow:0 12px 35px #b68db52b;
+    border:1px solid white;
+    margin-bottom:20px;
+}
+
+.step-title {
+    font-size:21px;
+    font-weight:800;
+    color:#a34c88;
+    margin-bottom:20px;
+}
+
+/* اختيار الصف */
+
+.grade-options {
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    margin-bottom:25px;
+}
+
+.grade-btn {
+    flex:1;
+    max-width:220px;
+    padding:20px 10px;
+    background:#fff3fa;
+    border:2px solid #f2c8df;
+    border-radius:22px;
+    color:#a34c88;
+    font-family:inherit;
+    font-size:19px;
+    font-weight:800;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.grade-btn span {
+    display:block;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.grade-btn.selected {
+    background:linear-gradient(135deg,#f5b6d5,#d5b2ed);
+    color:white;
+    border-color:#d28cba;
+    transform:translateY(-4px);
+    box-shadow:0 8px 18px #d9a0c455;
+}
+
+/* اختيار الاسم */
+
+.name-area {
+    margin-top:20px;
+    animation:appear .5s ease;
+}
+
+select {
+    width:100%;
+    padding:16px;
+    border:2px solid #f1c6df;
+    border-radius:16px;
+    background:#fff9fc;
+    font-family:inherit;
+    font-size:17px;
+    color:#71466f;
+    outline:none;
+    margin-bottom:18px;
+}
+
+.main-btn {
+    background:linear-gradient(120deg,#e77eae,#a77cce);
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:800;
+    font-family:inherit;
+    border:none;
+    box-shadow:0 6px 15px #c78bb755;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.main-btn:hover {
+    transform:translateY(-3px);
+}
+
+.hidden {display:none!important}
+
+/* منطقة الظرف */
+
+.envelope-card {
+    padding:28px 15px 35px;
+    overflow:hidden;
+}
+
+.envelope-stage {
+    position:relative;
+    width:100%;
+    height:465px;
+    margin:20px auto 0;
+}
+
+/* الورقة */
+
+.letter {
+    position:absolute;
+    left:50%;
+    bottom:55px;
+    transform:translate(-50%,100px) scale(.85);
+    width:min(90%,390px);
+    min-height:250px;
+    padding:23px 18px;
+    border:2px solid #efc6dc;
+    border-radius:17px;
+    background:linear-gradient(145deg,#fffdf8,#fff0f7);
+    box-shadow:0 8px 25px #d9a6c455;
+    opacity:0;
+    z-index:2;
+    transition:
+       transform 1.3s cubic-bezier(.2,.8,.2,1),
+       opacity .6s;
+    pointer-events:none;
+}
+
+.letter.show {
+    opacity:1;
+    transform:translate(-50%,-125px) scale(1);
+    z-index:5;
+}
+
+.letter h2 {
+    color:#bd6199;
+    font-size:24px;
+    margin:10px 0;
+}
+
+.letter p {
+    color:#71516f;
+    font-size:18px;
+    line-height:2;
+    margin:10px 0;
+}
+
+.signature {
+    color:#b45d95;
+    font-size:17px;
+    font-weight:800;
+    margin-top:18px;
+    line-height:1.9;
+}
+
+/* جسم الظرف */
+
+.envelope {
+    position:absolute;
+    width:240px;
+    height:155px;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ee9fc5;
+    border-radius:7px;
+    cursor:pointer;
+    z-index:3;
+    box-shadow:0 12px 25px #d99bbb66;
+}
+
+.envelope-front {
+    position:absolute;
+    inset:0;
+    background:#f3a8ca;
+    clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+    z-index:4;
+    border-radius:7px;
+}
+
+.envelope-flap {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:90px;
+    background:#fbd0e3;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:transform .8s ease;
+    z-index:6;
+}
+
+.envelope-heart {
+    position:absolute;
+    top:67px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:34px;
+    z-index:7;
+    transition:.4s;
+}
+
+.envelope.open .envelope-flap {
+    transform:rotateX(180deg);
+    z-index:1;
+}
+
+.envelope.open .envelope-heart {
+    opacity:0;
+}
+
+.envelope-hint {
+    color:#a34c88;
+    font-weight:bold;
+    font-size:17px;
+    margin-top:8px;
+}
+
+.back-btn {
+    background:#f6e2f0;
+    color:#995c91;
+    padding:12px 24px;
+    border-radius:25px;
+    margin-top:10px;
+    font-size:16px;
+    font-weight:bold;
+    font-family:inherit;
+    border:none;
+    cursor:pointer;
+}
+
+.footer {
+    margin-top:30px;
+    color:#a57b9f;
+    font-size:15px;
+    line-height:2;
+}
+
+.confetti {
+    position:fixed;
+    top:-30px;
+    animation:fall 4s linear forwards;
+    pointer-events:none;
+    z-index:10;
+}
+
+@keyframes fall {
+    to {
+        transform:translateY(110vh) rotate(600deg);
+        opacity:0;
+    }
+}
+
+@keyframes appear {
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:450px) {
+    h1{font-size:30px}
+    .card{padding:23px 15px}
+    .grade-btn{font-size:17px}
+    .letter p{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">🌸</div>
+<div class="decoration d2">✨</div>
+<div class="decoration d3">💗</div>
+<div class="decoration d4">🌷</div>
+
+<div class="container">
+
+<div class="badge">🌟 شهادة تقدير ومحبة 🌟</div>
+
+<h1>إلى نجمات الانضباط 💗</h1>
+
+<div class="subtitle">
+لأن التميز ليس صدفة، والانضباط عنوان الطالبة المبدعة...<br>
+خصصنا لكِ رسالة صغيرة تحمل الكثير من التقدير والمحبة.
+</div>
+
+<!-- الصفحة الأولى -->
+
+<div class="card" id="selection">
+
+<div class="step-title">🌷 اختاري صفك الدراسي</div>
+
+<div class="grade-options">
+
+<button class="grade-btn" id="firstBtn"
+onclick="chooseGrade('first',this)">
+<span>🌸</span>
+أول متوسط
+</button>
+
+<button class="grade-btn" id="thirdBtn"
+onclick="chooseGrade('third',this)">
+<span>🌻</span>
+ثالث متوسط
+</button>
+
+</div>
+
+<!-- تظهر الأسماء بعد اختيار الصف -->
+
+<div id="nameArea" class="name-area hidden">
+
+<div class="step-title">🎀 اختاري اسمك الجميل</div>
+
+<select id="student">
+<option value="">اختاري اسمك</option>
+</select>
+
+<br>
+
+<button class="main-btn" onclick="showEnvelope()">
+تعرّفي على رسالتك 💌
+</button>
+
+</div>
+
+</div>
+
+<!-- صفحة الظرف -->
+
+<div id="envelopeSection" class="card envelope-card hidden">
+
+<div class="step-title">💌 رسالة خاصة لكِ</div>
+
+<p id="welcome" style="font-size:19px;line-height:1.8"></p>
+
+<div class="envelope-stage">
+
+<!-- الرسالة داخل الظرف -->
+
+<div class="letter" id="letter">
+
+<div style="font-size:30px">✨💗🌷</div>
+
+<h2 id="letterTitle"></h2>
+
+<p id="letterText"></p>
+
+<div class="signature">
+بكل فخر ومحبة،<br>
+معلمتك: أ.عايشه المطيري 💗
+</div>
+
+</div>
+
+<!-- الظرف -->
+
+<div class="envelope" id="envelope"
+onclick="openLetter()">
+
+<div class="envelope-flap"></div>
+<div class="envelope-front"></div>
+<div class="envelope-heart">♥</div>
+
+</div>
+
+</div>
+
+<div class="envelope-hint" id="hint">
+اضغطي على الظرف لتكتشفي رسالتك ✨
+</div>
+
+<button class="back-btn" onclick="goBack()">
+العودة لاختيار الاسم 🌸
+</button>
+
+</div>
+
+<div class="footer">
+صُنعت هذه المساحة الصغيرة لتخبركِ أنكِ تستحقين التقدير 🌸<br>
+كل الانضباط يبدأ بخطوة، وكل تميز يستحق الاحتفاء.
+</div>
+
+</div>
+
+<script>
+
+const students = {
+
+first: [
+"أسيل عبدالعزيز",
+"الين عبدالعزيز",
+"البندري متعب",
+"لينا محمد",
+"ملك طلال",
+"حور ماجد",
+"فاطمة محمد",
+"مريم سلطان",
+"وصال محمد",
+"البتول حاتم",
+"تالا البقمي",
+"درر صالح",
+"رند ياسر",
+"روز صايل",
+"دانه المالكي"
+],
+
+third: [
+"أثير الشمراني",
+"تولين طلال",
+"جنى عواض",
+"ديالا رشيد",
+"رحمه محمد",
+"رنا سعد",
+"رهف منصور",
+"ميار السبيعي",
+"غلا تامر",
+"غلا السبيعي",
+"قصائد دخيل",
+"أجوان منصور",
+"بيلسان منصور",
+"ساره علي",
+"شهد عبد اللطيف",
+"غلا موسى",
+"غنى نايف",
+"درر نايف"
+]
+
+};
+
+const messages = [
+
+"انضباطكِ الجميل ليس مجرد التزام بالقواعد، بل هو دليل على وعيكِ واحترامكِ لوقتكِ ولمدرستكِ. استمري، فأنتِ تصنعين لنفسكِ مستقبلاً جميلاً.",
+
+"وجودكِ المنضبط يضيف للصف هدوءاً وجمالاً. شكراً لأنكِ تعرفين أن النجاح يبدأ من التفاصيل الصغيرة. فخورة بكِ!",
+
+"أنتِ مثال للطالبة التي تعرف قيمة وقتها ومسؤولياتها. لا تستهيني بأثر التزامكِ، فهو يصنع فرقاً أكبر مما تتخيلين.",
+
+"في كل يوم تلتزمين فيه، تثبتين أن التميز أسلوب حياة وليس مجرد لقب. شكراً لكِ على هذا النموذج الرائع.",
+
+"انضباطكِ رسالة جميلة تعكس أخلاقكِ واهتمامكِ. أتمنى أن تبقي دائماً مشرقة ومتميزة، فأنتِ تستحقين كل التقدير.",
+
+"بعض الطالبات يتركن أثراً جميلاً دون أن يشعرن، وأنتِ واحدة منهن. شكراً لحرصكِ والتزامكِ وروحكِ الجميلة.",
+
+"التزامكِ اليوم هو خطوة نحو نجاحكِ غداً. أقدّر فيكِ اهتمامكِ وحرصكِ، وأتمنى أن أراكِ دائماً في القمة.",
+
+"أحب أن أرى فيكِ طالبة تعرف أن المسؤولية جزء من شخصيتها. شكراً لأنكِ تجعلين الانضباط أمراً جميلاً يُحتذى به.",
+
+"هدوؤكِ والتزامكِ واحترامكِ للنظام تفاصيل صغيرة لكنها تعني الكثير. أنتِ تستحقين أن يُحتفى بكِ اليوم وكل يوم.",
+
+"أنتِ من النجمات اللاتي يثبتن أن الجمال الحقيقي يظهر في الأخلاق والسلوك قبل أي شيء آخر. استمري بهذا التألق.",
+
+"شكراً لأنكِ تمنحين يومكِ الدراسي قيمة باهتمامكِ وانضباطكِ. فخورة بخطواتكِ الجميلة، والقادم بإذن الله أجمل.",
+
+"الطالبة المتميزة لا تنتظر من يذكرها بمسؤولياتها، بل تؤديها بمحبة ووعي. وهذا ما أقدّره فيكِ كثيراً.",
+
+"كل يوم من التزامكِ هو إنجاز يستحق التقدير. لا تتوقفي عن تطوير نفسكِ، فأنتِ قادرة على تحقيق أشياء رائعة.",
+
+"انضباطكِ يعكس شخصية جميلة تعرف معنى الاحترام والجدية. شكراً لكِ على هذا الأثر الطيب الذي تتركينه.",
+
+"أنتِ نجمة تستحق أن تضيء، وحرصكِ وانضباطكِ من أجمل ما يميزكِ. أتمنى لكِ نجاحاً يليق بطموحكِ.",
+
+"أقدّر فيكِ أنكِ لا تجعلين الالتزام واجباً فقط، بل تجعليه عادة جميلة. استمري في هذا الطريق المشرق.",
+
+"قد لا تعرفين كم تصنع تصرفاتكِ الجميلة فرقاً، لكن انضباطكِ يجعل البيئة المدرسية أفضل. شكراً لكِ من القلب.",
+
+"أنتِ نموذج رائع للطالبة المسؤولة. حافظي على هذا المستوى الجميل، واجعلي التميز عادة ترافقكِ أينما ذهبتِ."
+
+];
+
+let currentGrade = "";
+let currentName = "";
+let opened = false;
+
+function chooseGrade(grade,button) {
+
+    currentGrade = grade;
+
+    document.querySelectorAll(".grade-btn")
+    .forEach(btn=>btn.classList.remove("selected"));
+
+    button.classList.add("selected");
+
+    const nameArea = document.getElementById("nameArea");
+    const student = document.getElementById("student");
+
+    student.innerHTML = '<option value="">اختاري اسمك</option>';
+
+    students[grade].forEach(name=>{
+
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+
+        student.appendChild(option);
+
+    });
+
+    nameArea.classList.remove("hidden");
+}
+
+function showEnvelope() {
+
+    const name = document.getElementById("student").value;
+
+    if(!name) {
+        alert("اختاري اسمك أولاً يا جميلة 💗");
+        return;
+    }
+
+    currentName = name;
+    opened = false;
+
+    document.getElementById("selection")
+    .classList.add("hidden");
+
+    document.getElementById("envelopeSection")
+    .classList.remove("hidden");
+
+    document.getElementById("welcome").innerHTML =
+    "أهلاً بنجمتنا <b style='color:#bd6199'>"+
+    currentName+
+    "</b> 🌸<br>هناك رسالة تنتظركِ بكل محبة...";
+
+    document.getElementById("letter")
+    .classList.remove("show");
+
+    document.getElementById("envelope")
+    .classList.remove("open");
+
+    document.getElementById("hint").textContent =
+    "اضغطي على الظرف لتكتشفي رسالتك ✨";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openLetter() {
+
+    if(opened) return;
+
+    opened = true;
+
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+
+    const allNames = [
+        ...students.first,
+        ...students.third
+    ];
+
+    const index = allNames.indexOf(currentName);
+
+    document.getElementById("letterTitle").textContent =
+    "إلى نجمتي "+currentName+" 🌷";
+
+    document.getElementById("letterText").textContent =
+    messages[index] || messages[0];
+
+    envelope.classList.add("open");
+
+    document.getElementById("hint").textContent =
+    "رسالتك وصلت إليكِ بكل حب 💗";
+
+    setTimeout(()=>{
+        letter.classList.add("show");
+        makeConfetti();
+
+        setTimeout(()=>{
+            document.getElementById("letterSection");
+        },1200);
+
+    },350);
+}
+
+function goBack() {
+
+    document.getElementById("envelopeSection")
+    .classList.add("hidden");
+
+    document.getElementById("selection")
+    .classList.remove("hidden");
+
+    document.getElementById("letter")
+    .classList.remove("show");
+
+    document.getElementById("envelope")
+    .classList.remove("open");
+
+    opened = false;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeConfetti() {
+
+    const icons = ["💗","🌸","✨","🎀","⭐","🌷"];
+
+    for(let i=0;i<30;i++){
+
+        const item = document.createElement("div");
+
+        item.className = "confetti";
+
+        item.textContent =
+        icons[Math.floor(Math.random()*icons.length)];
+
+        item.style.left = Math.random()*100+"vw";
+
+        item.style.animationDelay =
+        Math.random()*2+"s";
+
+        document.body.appendChild(item);
+
+        setTimeout(()=>item.remove(),6000);
+    }
+}
+
+</script>
+
+</body>
+</html>
